@@ -229,7 +229,10 @@ python src/explain.py    --checkpoint runs/best.pt --methods gradcam rollout tca
 ---
 
 ## Repository Structure
+> Suggested layout. Adjust to match your repository.
 
+```
+<repo-name>/
 ├── data/
 │   ├── raw/              # DMID files (research use only; do not commit)
 │   └── processed/        # Preprocessed 384 x 384 images and split files
