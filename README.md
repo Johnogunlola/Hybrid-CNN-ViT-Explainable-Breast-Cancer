@@ -332,7 +332,7 @@ University of Greater Manchester, United Kingdom.
 | Babatunde Alexander Abiola | [0009-0004-8193-440X](https://orcid.org/0009-0004-8193-440X) |
 | Adedeji Edward Adesola | [0009-0001-8666-8292](https://orcid.org/0009-0001-8666-8292) |
 | Afeez Oluwaseun Akande | [0009-0004-7412-4222](https://orcid.org/0009-0004-7412-4222) |
-| Oluwakemisola Adewole | [ORCID to confirm] |
+| Oluwakemisola Adewole | [0009-0005-2027-9496](https://orcid.org/0009-0005-2027-9496)|
 
 **Contact:** open an issue on this repository.
 
