@@ -38,7 +38,6 @@ DOI: [10.5281/zenodo.22892200](https://doi.org/10.5281/zenodo.22892200) · *Inte
 - [Key References](#key-references)
 - [Citation](#citation)
 - [Authors](#authors)
-- [License](#license)
 - [Acknowledgements](#acknowledgements)
 
 ---
@@ -204,12 +203,6 @@ The training-loss and validation-accuracy curves, performance bar chart, Grad-CA
 
 The paper shows that a hybrid EfficientNet-B0 + Swin-T model can be trained on DMID and paired with Grad-CAM, attention rollout and TCAV to give multi-level explanations of mammographic predictions. The authors argue these explanations can support clinician decision-making in breast cancer screening.
 
-**Limitations (stated or evident in the paper)**
-
-- The paper names dataset size and demographic representativeness as limitations.
-- There is no baseline, ablation or comparison with prior work, so the benefit of the hybrid design is not demonstrated.
-- Several reported figures are inconsistent (see below), and the test set is small.
-- Explanations are qualitative and not validated against radiologists or the dataset's segmentation masks.
 
 **Future work (stated)**
 
@@ -217,29 +210,8 @@ The paper shows that a hybrid EfficientNet-B0 + Swin-T model can be trained on D
 - Evaluate multimodal fusion.
 - Assess readiness for clinical deployment.
 
-**Suggested next steps**
-
-- Add EfficientNet-only and Swin-only baselines and a confusion matrix, ROC-AUC and confidence intervals.
-- Score Grad-CAM and rollout maps against the DMID segmentation masks (for example with a pointing-game or IoU measure).
-- Evaluate with patient-level splits or cross-validation on a larger external dataset.
-
 ---
 
-## Reproducibility Notes
-
-Items to confirm against the code before relying on the numbers in this README.
-
-1. **F1 does not match precision and recall.** Precision 0.817 and recall 0.933 give F1 ≈ 0.871, not 0.770. One of the three values needs correcting. Also report the confusion matrix with counts and which class is positive.
-2. **Epoch count.** The methodology says 50 epochs with early stopping, while the findings say ten epochs. State the epochs actually run and the early-stopping patience.
-3. **Task definition.** The text describes lesion-present vs normal (310 / 200), a three-way Normal / Benign / Malignant encoding, and benign-vs-malignant classification, while the head is a single sigmoid. State the exact task, label counts per class and per split.
-4. **TCAV interpretation.** Scores of 0.42 for malignant indicators and 0.59 for benign indicators point in the opposite direction to the usual reading (above 0.5 means the concept pushes the target class up), and two concepts score exactly 1.00. Document the target class, how concept sets were built, which layer was probed, how many random runs and what significance test were used.
-5. **No baselines.** Add EfficientNet-B0-only and Swin-T-only runs trained under identical settings before claiming the hybrid helps.
-6. **Small test set.** About 77 images if the 15% split applies, so one error moves accuracy by more than a point. Report the test-set size and confidence intervals (for example by bootstrap or repeated stratified splits).
-7. **Leakage checks.** Mammograms often come in several views per patient. Confirm the split is by patient and that augmentation was applied after splitting, on training data only.
-8. **Missing training details.** Record batch size, loss function, scheduler, layer-freezing policy, exact EfficientNet-B0 and Swin-T checkpoints (including how 384 × 384 input was handled for Swin-T), parameter counts, hardware, framework versions and random seeds.
-9. **Grad-CAM details.** State the target layer and class, and whether maps were computed on the original or resized image.
-
----
 
 Core dependencies (adjust): `torch`, `timm` (EfficientNet-B0 and Swin-T), `pydicom`, `opencv-python`, `scikit-learn`, `numpy`, `pandas`, `matplotlib`, plus explanation libraries such as `pytorch-grad-cam` and `captum` (for TCAV).
 
